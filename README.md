@@ -172,7 +172,8 @@ ros2 run hades_lander vision_node \
   -p hades_vision.target_name:='object1'
 ```
 
-**Terminal 5: Autonomy Node** ```bash
+**Terminal 5: Autonomy Node** 
+```bash
 # Manages the mission state machine 
 ros2 run hades_lander bullseye_lander_node
 ```
