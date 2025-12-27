@@ -208,17 +208,15 @@ Use only:
 - in compliance with UAV laws  
 
 This software is for **research/education** only.
-
----
-
-##  Credits
+## Credits
 
 - **Team AeroHades (CUSAT)** – Aerothon 2025  
-- **Autonomy software, HIL setup, integration:**  
-  Gautham P Sankar  
-- Other members contributed to model training & hardware integration.
+- **Autonomy software, HIL setup, system integration:**  
+  Gautham P Sankar
+- **YOLO model training / dataset preparation:**  
+  Hridik A D  
+  Karun Santhosh
 
----
 
 ##  License
 
