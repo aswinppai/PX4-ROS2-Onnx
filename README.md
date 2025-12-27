@@ -33,7 +33,7 @@ When detected, the autonomy stack:
 
 ---
 
-## 📦 Repository Overview (Minimal Version)
+##  Repository Overview 
 
 - **\`hades_lander/\`** — final ROS 2 package (vision node + autonomy node)  
 - **\`config/\`** — MAVROS configuration + future parameters  
@@ -45,7 +45,7 @@ When detected, the autonomy stack:
 
 ---
 
-## 🚀 Features
+##  Features
 
 - Hailo-accelerated YOLOv8s target detection  
 - OFFBOARD velocity control for alignment + descent  
@@ -55,7 +55,7 @@ When detected, the autonomy stack:
 
 ---
 
-## 🔧 Runtime Requirements (Tested Configuration)
+##  Runtime Requirements (Tested Configuration)
 
 - **Ubuntu 24.04 (RPi5)**  
 - **ROS 2 Jazzy**  
@@ -74,12 +74,12 @@ Tested with:
 - Python binding: `hailo-tappas-core-python-binding 5.0.0`  
 - Dev utilities: `hailo-apps 25.7.0`
 
-➡️ *This repo does not include `.hef` files or installation instructions.*  
+ *This repo does not include `.hef` files or installation instructions.*  
 See `models/README.md` for how to use your own model.
 
 ---
 
-## 🔄 High-Level Behavior
+##  High-Level Behavior
 
 1. PX4 flies GPS-based search mission  
 2. YOLOv8s (Hailo) detects target via downward camera  
@@ -91,7 +91,7 @@ See `models/README.md` for how to use your own model.
 
 ---
 
-## 🖥️ HIL Simulation (Laptop ↔ RPi5)
+##  HIL Simulation (Laptop ↔ RPi5)
 
 **Laptop**  
 - PX4 SITL 1.17  
@@ -197,7 +197,7 @@ ros2 launch hades_lander hades_launch.py
 ```
 
 
-## ⚠️ Safety
+##  Safety
 
 Autonomous drone operation is hazardous.
 
@@ -211,7 +211,7 @@ This software is for **research/education** only.
 
 ---
 
-## 👥 Credits
+##  Credits
 
 - **Team AeroHades (CUSAT)** – Aerothon 2025  
 - **Autonomy software, HIL setup, integration:**  
@@ -220,7 +220,7 @@ This software is for **research/education** only.
 
 ---
 
-## 📄 License
+##  License
 
 MIT License — see `LICENSE`.
 
