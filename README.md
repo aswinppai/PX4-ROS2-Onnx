@@ -296,6 +296,8 @@ AUTO.MISSION → LOITER → OFFBOARD → RETURN (post-drop).
 
 ## Hardware-in-the-Loop (HIL) Setup
 
+> Note: This project was validated through extensive HIL simulation. Hardware deployment at Aerothon 2025 encountered environmental challenges, but the software architecture and simulation results demonstrate production-ready autonomous flight capabilities.
+
 The project was validated in a hardware-in-the-loop workflow:  
 PX4 SITL + Gazebo run on a laptop, while the Raspberry Pi 5 executes perception + autonomy.  
 The screenshot below shows the real test bench.
