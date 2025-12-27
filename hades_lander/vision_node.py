@@ -26,11 +26,12 @@ class VisionNode(Node):
                 ('hades_vision.save_detections', False),
                 ('hades_vision.save_path', '/tmp/hades_detections'),
                 ('hades_vision.save_mode', 'target_only'), 
-                ('hades_vision.save_interval_sec', 1.0) 
+                ('hades_vision.save_interval_sec', 1.0),
+                ('hades_vision.hef_path', '/home/nyx/yolov8s_circle.hef'),
+                ('hades_vision.class_labels', ['circle']),
+                ('hades_vision.target_name', 'circle')
             ]
         )
-        
-        self.CLASS_LABELS = ['empty','circle']
         
         self.min_confidence = self.get_parameter('hades_vision.detection_confidence').value
         self.max_frames_lost = self.get_parameter('hades_vision.max_frames_lost').value
@@ -39,13 +40,18 @@ class VisionNode(Node):
         
         self.save_detections = self.get_parameter('hades_vision.save_detections').value
         self.save_path = self.get_parameter('hades_vision.save_path').value
+        self.hef_path = self.get_parameter('hades_vision.hef_path').value
         self.frame_count = 0
         
-        
+        TARGET_NAME = self.get_parameter('hades_vision.target_name').value
+        self.CLASS_LABELS = self.get_parameter('hades_vision.class_labels').value
         self.save_mode = self.get_parameter('hades_vision.save_mode').value
         save_interval_sec = self.get_parameter('hades_vision.save_interval_sec').value
         self.save_interval = Duration(seconds=save_interval_sec)
         self.last_save_time = self.get_clock().now() 
+        self.CLASS_LABELS = ["empty"] + self.CLASS_LABELS
+
+
         if self.save_detections:
             os.makedirs(self.save_path, exist_ok=True)
 
@@ -72,7 +78,6 @@ class VisionNode(Node):
         self.last_known_target = None
         self.frames_since_detection = 0
 
-        TARGET_NAME = "circle"
         try:
             target_idx = self.CLASS_LABELS.index(TARGET_NAME)
         except ValueError:
@@ -82,6 +87,7 @@ class VisionNode(Node):
         self.vision_processor = BullseyeProcessor(
             target_index=target_idx,  
             min_confidence=self.min_confidence,
+            hef_path=self.hef_path
         )
 
         self.vision_processor.start()

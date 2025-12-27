@@ -109,6 +109,93 @@ This enables full autonomy-loop testing with real inference timing.
 
 ---
 
+
+
+## Build and Execution (HIL Simulation)
+
+This setup involves a Laptop (running the simulation) and a Raspberry Pi 5 (running inference and autonomy) connected over the same network.
+
+### Pre-Flight Requirements
+
+Before running the stack, ensure the following conditions are met:
+
+1. **Network Connectivity:** Ensure both the Laptop and Raspberry Pi 5 can communicate over the network (check `ROS_DOMAIN_ID` and firewall settings if topics are missing).
+
+2. **QGC Mission:** A valid search mission must be uploaded via **QGroundControl** prior to takeoff. 
+
+### 1. Build (RPi5)
+
+```bash
+cd ~/hades_ws
+colcon build --packages-select hades_lander
+source install/setup.bash
+```
+
+### 2. Laptop Setup (Simulator and Bridge)
+
+**Terminal 1: PX4 SITL**
+
+```bash
+# Launches PX4 with a downward-facing camera in the Baylands world
+make px4_sitl gz_x500_mono_cam_down_baylands
+```
+
+**Terminal 2: MAVROS**
+
+```bash
+# Start the telemetry link to bridge PX4 and ROS 2
+ros2 launch mavros px4.launch fcu_url:="udp://:14540@127.0.0.1:14557"
+```
+
+**Terminal 3: Gazebo ROS 2 Bridge**
+
+```bash
+# Bridge the specific camera sensor to ROS 2 topics
+ros2 run ros_gz_bridge parameter_bridge \
+  /world/baylands/model/x500_mono_cam_down_0/link/camera_link/sensor/camera/image@sensor_msgs/msg/Image@gz.msgs.Image \
+  --ros-args --remap \
+  /world/baylands/model/x500_mono_cam_down_0/link/camera_link/sensor/camera/image:=/camera/image_raw
+```
+
+> Note: Camera topics depend on the Gazebo world and model. Use `gz topic -l` and adapt the bridge command accordingly.
+
+### 3. Raspberry Pi 5 Setup (Perception and Autonomy)
+
+**Terminal 4: Vision Node (Hailo-8L)**
+
+```bash
+# Runs YOLOv8s inference on the Hailo accelerator
+ros2 run hades_lander vision_node \
+  --ros-args \
+  -p hades_vision.hef_path:=/home/nyx/yolov8s_circle.hef \
+  -p hades_vision.class_labels:="['object1','object2']" \
+  -p hades_vision.target_name:='object1'
+```
+
+**Terminal 5: Autonomy Node** ```bash
+# Manages the mission state machine 
+ros2 run hades_lander bullseye_lander_node
+```
+
+### Useful Debug Topics
+
+Monitor these topics in a separate terminal to verify system health:
+
+* \`/bullseye/debug_image\` — Visual confirmation of detections (Open with \`rqt_image_view\`).
+* \`/bullseye/pixel_error\` — Real-time alignment offset (x, y) data.
+* \`/mavros/state\` — Verify FCU connection and current flight mode.
+
+---
+
+## Real Flight Deployment
+
+For field operations where all nodes run locally on the RPi5, use the optimized launch file:
+
+```bash
+ros2 launch hades_lander hades_launch.py
+```
+
+
 ## ⚠️ Safety
 
 Autonomous drone operation is hazardous.
